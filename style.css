@@ -74,6 +74,14 @@ canvas {
   text-shadow: 0 0 6px rgba(255, 100, 100, 0.6);
 }
 
+#playerCount {
+  position: absolute;
+  top: 50px;
+  left: 30px;
+  font-size: 16px;
+  opacity: 0.7;
+}
+
 #message {
   position: absolute;
   top: 40%;
@@ -86,9 +94,87 @@ canvas {
   transition: opacity 0.3s;
 }
 
-/* ===== Start / Game Over Screens ===== */
-#startScreen,
-#gameOverScreen {
+/* ===== Kill Feed ===== */
+#killFeed {
+  position: absolute;
+  top: 80px;
+  right: 30px;
+  font-size: 14px;
+  text-align: right;
+  max-width: 300px;
+}
+
+.kill-entry {
+  padding: 3px 8px;
+  margin-bottom: 2px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 3px;
+  animation: killFadeIn 0.2s ease-out;
+  white-space: nowrap;
+}
+
+.kill-entry.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+@keyframes killFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== Scoreboard ===== */
+#scoreboard {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 24px 32px;
+  z-index: 50;
+  min-width: 400px;
+}
+
+#scoreboard h2 {
+  text-align: center;
+  margin-bottom: 16px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
+}
+
+#scoreTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#scoreTable th {
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: left;
+  font-size: 14px;
+  color: #aaa;
+}
+
+#scoreTable td {
+  padding: 6px 12px;
+  font-size: 16px;
+}
+
+#scoreTable tr.self {
+  background: rgba(68, 136, 255, 0.15);
+}
+
+/* ===== Start Screen ===== */
+#startScreen {
   position: fixed;
   top: 0;
   left: 0;
@@ -98,41 +184,127 @@ canvas {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.88);
   z-index: 100;
   cursor: pointer;
 }
 
-#startScreen h1,
-#gameOverScreen h1 {
-  font-size: 64px;
-  margin-bottom: 20px;
+#startScreen h1 {
+  font-size: 56px;
+  margin-bottom: 8px;
   letter-spacing: 6px;
   text-shadow: 0 0 20px rgba(0, 200, 255, 0.8);
 }
 
-#startScreen p,
-#gameOverScreen p {
+#startScreen p {
   font-size: 20px;
   margin-bottom: 10px;
   opacity: 0.8;
 }
 
+.name-input-area {
+  margin: 20px 0;
+}
+
+#nameInput {
+  padding: 10px 20px;
+  font-size: 18px;
+  border: 2px solid rgba(0, 200, 255, 0.5);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  text-align: center;
+  outline: none;
+  width: 250px;
+  transition: border-color 0.3s;
+}
+
+#nameInput:focus {
+  border-color: rgba(0, 200, 255, 0.9);
+}
+
+.start-hint {
+  margin-top: 10px;
+  font-size: 16px !important;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 .controls-info {
-  margin-top: 30px;
-  padding: 20px 30px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 20px;
+  padding: 16px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.03);
   text-align: left;
 }
 
 .controls-info p {
-  margin: 6px 0;
-  font-size: 16px;
+  margin: 4px 0;
+  font-size: 14px;
 }
 
-/* Muzzle flash */
+/* ===== Death Screen ===== */
+#deathScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(100, 0, 0, 0.5);
+  z-index: 30;
+  pointer-events: none;
+}
+
+#deathScreen h2 {
+  font-size: 72px;
+  letter-spacing: 10px;
+  text-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+}
+
+#respawnTimer {
+  font-size: 20px;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+/* ===== Connection Status ===== */
+#connStatus {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  padding: 4px 14px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+  z-index: 200;
+  opacity: 0.7;
+  transition: opacity 0.5s;
+}
+
+#connStatus.connected {
+  color: #4f4;
+}
+
+#connStatus.disconnected {
+  color: #f44;
+}
+
+/* ===== Muzzle Flash ===== */
 .muzzle-flash {
   position: fixed;
   top: 50%;
