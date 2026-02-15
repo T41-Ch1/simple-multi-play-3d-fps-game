@@ -1,0 +1,27 @@
+{
+  "name": "my-project",
+  "mode": "vendored",
+  "dependencies": {
+    "hashicorp/agent-skills": {
+      "version": "0374056f0e1ce7ac6bbc4091b88f89bd7ae7906c",
+      "source": "https://github.com/hashicorp/agent-skills",
+      "include": {
+        "skills": [
+          "terraform-test",
+          "azure-verified-modules",
+          "push-to-registry",
+          "terraform-style-guide",
+          "aws-ami-builder",
+          "azure-image-builder",
+          "windows-builder",
+          "refactor-module",
+          "terraform-stacks",
+          "run-acceptance-tests",
+          "new-terraform-provider",
+          "provider-actions",
+          "provider-resources"
+        ]
+      }
+    }
+  }
+}

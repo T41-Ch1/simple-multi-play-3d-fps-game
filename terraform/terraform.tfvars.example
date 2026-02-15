@@ -1,0 +1,9 @@
+# Example variable values for the 3D FPS game server deployment
+# Copy this file to terraform.tfvars and edit values as needed
+
+aws_region    = "ap-northeast-1"
+environment   = "dev"
+instance_type = "t3.micro"
+key_pair_name = ""
+my_ip_cidr    = "0.0.0.0/0"
+project_name  = "3d-fps-game"

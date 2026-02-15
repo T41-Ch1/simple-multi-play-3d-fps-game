@@ -1,0 +1,47 @@
+{
+  "name": "hashicorp/agent-skills",
+  "version": "0374056f0e1ce7ac6bbc4091b88f89bd7ae7906c",
+  "summary": "Auto-generated tile from GitHub (13 skills)",
+  "private": true,
+  "skills": {
+    "aws-ami-builder": {
+      "path": "packer/builders/skills/aws-ami-builder/SKILL.md"
+    },
+    "azure-image-builder": {
+      "path": "packer/builders/skills/azure-image-builder/SKILL.md"
+    },
+    "azure-verified-modules": {
+      "path": "terraform/code-generation/skills/azure-verified-modules/SKILL.md"
+    },
+    "new-terraform-provider": {
+      "path": "terraform/provider-development/skills/new-terraform-provider/SKILL.md"
+    },
+    "provider-actions": {
+      "path": "terraform/provider-development/skills/provider-actions/SKILL.md"
+    },
+    "provider-resources": {
+      "path": "terraform/provider-development/skills/provider-resources/SKILL.md"
+    },
+    "push-to-registry": {
+      "path": "packer/hcp/skills/push-to-registry/SKILL.md"
+    },
+    "refactor-module": {
+      "path": "terraform/module-generation/skills/refactor-module/SKILL.md"
+    },
+    "run-acceptance-tests": {
+      "path": "terraform/provider-development/skills/run-acceptance-tests/SKILL.md"
+    },
+    "terraform-stacks": {
+      "path": "terraform/module-generation/skills/terraform-stacks/SKILL.md"
+    },
+    "terraform-style-guide": {
+      "path": "terraform/code-generation/skills/terraform-style-guide/SKILL.md"
+    },
+    "terraform-test": {
+      "path": "terraform/code-generation/skills/terraform-test/SKILL.md"
+    },
+    "windows-builder": {
+      "path": "packer/builders/skills/windows-builder/SKILL.md"
+    }
+  }
+}
